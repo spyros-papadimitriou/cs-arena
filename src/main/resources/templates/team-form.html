@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Ομάδες - Προσθήκη/επεξεργασία ομάδας</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/}">Αρχική σελίδα</a></li>
+            <li class="breadcrumb-item"><a th:href="@{/teams}">Ομάδες</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Προσθήκη/επεξεργασία ομάδας</li>
+        </ol>
+    </nav>
+
+    <form method="post" th:action="@{/teams/save}" th:object="${request}">
+        <div class="row">
+            <div class="col-12 col-lg-3">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Όνομα</label>
+                    <input type="text" class="form-control" id="name" th:field="*{name}">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 col-lg-3">
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Αποθήκευση</button>
+                </div>
+            </div>
+            <div class="col-12 col-lg-3 offset-lg-6 mt-0 mt-3 mt-lg-0">
+                <div class="d-grid">
+                    <a class="btn btn-danger" th:href="@{/teams}">Καθαρισμός</a>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" th:field="*{id}">
+    </form>
+</div>
+
+</body>
+</html>

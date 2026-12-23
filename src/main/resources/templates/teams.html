@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Teams</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/}">Αρχική σελίδα</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Ομάδες</li>
+        </ol>
+    </nav>
+
+    <h3>Ομάδες</h3>
+    <hr>
+
+    <div th:if="${success}" class="row">
+        <div class="col-12">
+            <div class="alert alert-success" th:text="${success}"></div>
+        </div>
+    </div>
+
+
+    <div class="row" th:if="${#lists.isEmpty(teams)}">
+        <div class="col-12">
+            <div class="alert alert-danger">Δε βρέθηκαν εγγραφές.</div>
+        </div>
+    </div>
+    <div class="row" th:if="${!#lists.isEmpty(teams)}">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle text-center">
+                    <caption th:text="${'Συνολικές εγγραφές: ' + teams.size()}"></caption>
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Όνομα</th>
+                        <th>Ενέργειες</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="team, status : ${teams}">
+                        <td th:text="${status.count + '.'}"></td>
+                        <td th:text="${team.name}"></td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-2">
+                                <a th:href="@{/teams/{id}/edit(id=${team.id})}" class="btn btn-primary">Επεξεργασία</a>
+                                <a class="btn btn-danger" data-bs-toggle="modal"
+                                   th:attr="data-bs-target=${'#teamModal-' + team.id()}">Διαγραφή</a>
+
+                                <!-- Modal -->
+                                <div class="modal fade" th:id="${'teamModal-' + team.id()}" tabindex="-1"
+                                     aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <form method="post" th:action="@{/teams/{id}/delete(id=${team.id})}">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h1 class="modal-title fs-5">Διαγραφή ομάδας</h1>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                            aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    Επιβεβαίωση διαγραφής της ομάδας;
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary"
+                                                            data-bs-dismiss="modal">
+                                                        Close
+                                                    </button>
+                                                    <button type="submit" class="btn btn-primary">Delete</button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 text-end">
+            <a th:href="@{/teams/new}" class="btn btn-primary">Προσθήκη ομάδας</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
