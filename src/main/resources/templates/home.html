@@ -7,9 +7,68 @@
 </head>
 <body>
 
-<div layout:fragment="content">
-    Home page content goes here.
-</div>
+<section layout:fragment="content">
+    <div class="text-center py-4">
+        <!-- Μπάλα -->
+        <svg class="text-primary mb-3" width="72" height="72" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path fill="currentColor" d="M12 8l3.8 2.8-1.45 4.45h-4.7L8.2 10.8z"/>
+            <path d="M12 8V2M15.8 10.8l5.7-1.9M14.35 15.25l3.55 4.85M9.65 15.25L6.1 20.1M8.2 10.8L2.5 8.9"/>
+        </svg>
+
+        <h1 class="display-5 fw-bold">Πρωτάθλημα 5x5 Πληροφορικής</h1>
+        <p class="lead col-lg-8 mx-auto">
+            Ο κώδικας μπορεί να περιμένει για ένα ημίχρονο. Καλώς ήρθατε στο εσωτερικό
+            πρωτάθλημα ποδοσφαίρου του Τμήματος Πληροφορικής του Πανεπιστημίου Πειραιώς.
+        </p>
+        <a class="btn btn-primary btn-lg d-inline-flex align-items-center gap-2" th:href="@{/teams}">
+            <!-- Ομάδα -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3.5"/>
+                <path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.7 3.5 5.5"/>
+            </svg>
+            Δείτε τις ομάδες
+        </a>
+    </div>
+
+    <hr class="my-4">
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <h2 class="h4 d-flex align-items-center gap-2">
+                <!-- Κύπελλο -->
+                <svg class="text-warning flex-shrink-0" width="32" height="32" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v1a4 4 0 0 0 4 4M17 5h4v1a4 4 0 0 1-4 4M12 14v6M8 21h8"/>
+                </svg>
+                Το πρωτάθλημα
+            </h2>
+            <p>
+                Πέντε εναντίον πέντε, με συμπαίκτες και αντιπάλους από τα ίδια αμφιθέατρα.
+                Σκοπός είναι να γνωριστούμε, να αθληθούμε και να διεκδικήσουμε
+                τον τίτλο με καλή διάθεση και σεβασμό.
+            </p>
+        </div>
+        <div class="col-md-6">
+            <h2 class="h4 d-flex align-items-center gap-2">
+                <!-- Κώδικας -->
+                <svg class="text-success flex-shrink-0" width="32" height="32" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>
+                </svg>
+                Πίσω από το site
+            </h2>
+            <p>
+                Η εφαρμογή αποτελεί και παράδειγμα για το μάθημα: είναι χτισμένη με
+                Spring Boot, με σελίδες Thymeleaf και εμφάνιση Bootstrap.
+            </p>
+        </div>
+    </div>
+</section>
 
 </body>
 </html>
